@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+    <div class="bar">
+    <div class="logo">
+        <img src="logo.png" alt="">
+    </div>
+    <div class="nav">
+    <div class="theme-toggle">
+      <img src="icons8-night-94.png" id="themeIcon" alt="Toggle theme">
+    </div>
+    <div class="user" onclick="toggleMenu()">
+      <img src="icons8-user-100.png" alt="">
+    </div>
+    </div>
+  </div>
+  
+<div class="marquee-wrapper">
+  <div class="marquee-track">
+    <span>Because Every Bite Matters.</span>
+    <span>•</span>
+    <span>Food Is Precious. Treat It That Way.</span>
+  </div>
+</div>
+<div id="sideMenu" class="side-menu">
+            <a href="profile.html" onclick="closeMenu()">Profile</a>
+            <a href="Contactus.html" onclick="closeMenu()">Contact us</a>
+                  </div>
+
+    <h2>My Food Items</h2>
+
+  <table>
+    <thead>
+      <tr>
+        
+      </tr>
+    </thead>
+    <tbody id="foodTableBody"></tbody>
+  </table>
+  <button type="button" onclick="window.location.href='option.html'">Add items</button>
+  <script>
+    if (!localStorage.getItem("userId")) {
+  window.location.replace("index.html"); // login page
+}
+
+    document.addEventListener("DOMContentLoaded", loadFoods);
+
+async function loadFoods() {
+  const userId = localStorage.getItem("userId");   // 👈 HERE
+
+  if (!userId) {
+    alert("User not logged in");
+    return;
+  }
+
+  const res = await fetch(
+    `http://localhost:5000/api/foods?userId=${userId}` // 👈 HERE
+  );
+
+  const foods = await res.json();
+
+  const tbody = document.getElementById("foodTableBody");
+  tbody.innerHTML = "";
+
+  if (foods.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6">No food items found</td></tr>`;
+    return;
+  }
+
+  foods.forEach(food => {
+  tbody.innerHTML += `
+    <tr>
+      <td data-label="Name">${food.name}</td>
+
+      <td data-label="Quantity">${food.quantity}</td>
+
+      <td data-label="Purchase">
+        ${new Date(food.purchaseDate).toLocaleDateString()}
+      </td>
+
+      <td data-label="Expiry">
+        ${new Date(food.expiryDate).toLocaleDateString()}
+      </td>
+
+      <td data-label="Status">
+        ${getStatus(food.expiryDate)}
+      </td>
+
+      <td data-label="Action">
+        <button class="action-btn" onclick="deleteFood('${food._id}')">❌</button>
+      </td>
+    </tr>
+  `;
+});
+
+}
+
+async function deleteFood(id) {
+  await fetch(`http://localhost:5000/api/foods/${id}`, {
+    method: "DELETE"
+  });
+  loadFoods();
+}
+
+function parseDate(dateValue) {
+  // If already a Date object (ISO from Mongo)
+  if (dateValue instanceof Date) return dateValue;
+
+  // If ISO string
+  if (dateValue.includes("T")) return new Date(dateValue);
+
+  // Handle DD/MM/YYYY manually
+  const [day, month, year] = dateValue.split("/").map(Number);
+  return new Date(year, month - 1, day); // JS month is 0-based
+}
+
+function getStatus(expiry) {
+  const today = new Date();
+  today.setHours(0,0,0,0);
+
+  const exp = parseDate(expiry);
+  exp.setHours(0,0,0,0);
+
+  const diffDays = Math.floor((exp - today) / (1000 * 60 * 60 * 24));
+
+  if (diffDays < 0) return "Expired ❌";
+  if (diffDays <= 5) return "Expiring Soon ⚠️";
+  return "Good ✅";
+}
+
+let menuOpen = false;   // ✅ ADD THIS
+
+function toggleMenu() {
+  const menu = document.getElementById("sideMenu");
+
+  if (menuOpen) {
+    menu.style.right = "-250px";
+  } else {
+    menu.style.right = "20px";
+  }
+
+  menuOpen = !menuOpen;
+}
+
+function closeMenu() {
+  document.getElementById("sideMenu").style.right = "-250px";
+  menuOpen = false;
+}
+  // ... your existing JS code above ...
+
+
+
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

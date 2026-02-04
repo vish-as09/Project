@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root {
+  /* PRIMARY BRAND COLORS */
+  --green-dark: #1f7a5a;     /* FoodGuard green text */
+  --green-light: #4caf50;   /* leaf / eco accent */
+  --orange-main: #ff6f00;   /* Guard / alert orange */
+  --orange-soft: #fbc02d;   /* bell / highlight yellow */
+
+  /* SUPPORTING */
+  --brown-dark: #6d4c41;    /* basket / bread */
+  --cream-bg: #fff8e1;     /* soft food background */
+  --dark-bg: #0f1535;      /* logo night bg */
+  --white: #ffffff;
+}
+
+                body {
+  background: var(--dark-bg);
+}
+
+/* MAIN CONTAINER */
+.container {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    var(--orange-soft),
+    var(--orange-main)
+  );
+}
+/* ===================== */
+/* DARK THEME VARIABLES  */
+/* ===================== */
+
+body.dark {
+  --bg-main: #0f1535;
+  --card-bg: #1c406dc8;
+  --text-main: #f5f5f5;
+  --text-muted: #c7c7c7;
+  --table-row: #1e275a;
+  --table-hover: #e1c682;
+}
+
+/* APPLY DARK COLORS */
+body.dark .container {
+  background: linear-gradient(135deg, #1c1c1c, #0f1535);
+}
+
+body.dark .content {
+  background: var(--card-bg);
+  color: var(--text-main);
+}
+
+body.dark h1,
+body.dark h3 {
+  color: #fbc02d;
+}
+
+body.dark table thead {
+  background: linear-gradient(90deg, #4caf50, #1f7a5a);
+}
+
+body.dark tbody tr {
+  background: var(--table-row);
+  color: var(--text-main);
+}
+
+body.dark tbody tr:nth-child(even) {
+  background: #18204a;
+}
+
+body.dark tbody tr:hover {
+  background: var(--table-hover);
+}
+
+body.dark button {
+  background: #ff6f00;
+}
+
+body.dark button:hover {
+  background: #e65100;
+}
+
+/* LOGO PANEL */
+.image {
+    margin-left: 1px;
+  width: 500px;
+  height: 100vh;
+  background: linear-gradient(180deg, #171f46, var(--dark-bg));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image img {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  object-fit: cover;
+
+  box-shadow:
+    0 0 80px rgba(255, 193, 7, 0.9),
+    0 0 40px rgba(255, 111, 0, 0.8);
+
+  border: 4px solid rgba(255, 255, 255, 0.25);
+  transition: 0.4s;
+}
+
+.image img:hover {
+  transform: scale(1.08);
+  box-shadow:
+    0 0 120px rgba(255, 193, 7, 1),
+    0 0 60px rgba(255, 111, 0, 1);
+}
+
+/* CONTENT CARD */
+.content {
+  flex: 1;
+  background: var(--cream-bg);
+  margin: 40px;
+  padding: 30px;
+  border-radius: 0 20px 20px 0;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+/* HEADINGS */
+.content h1 {
+  color: var(--green-dark);
+  text-transform: uppercase;
+}
+
+.content h3 {
+  color: var(--brown-dark);
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+thead {
+  background: linear-gradient(
+    90deg,
+    var(--green-dark),
+    var(--green-light)
+  );
+}
+
+thead th {
+  color: var(--white);
+  padding: 12px;
+  text-transform: uppercase;
+}
+
+/* TABLE BODY */
+tbody tr {
+  background: #ffffff;
+  transition: 0.3s;
+}
+
+tbody tr:nth-child(even) {
+  background: #f1f8e9;
+}
+
+tbody tr:hover {
+  background: #e8f5e9;
+}
+
+td {
+  padding: 10px;
+  text-align: center;
+}
+.theme-toggle img {
+margin-right: 0px;
+  height: 45px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #ed5e06c6,   /* orange */
+    #3d3205    /* yellow */
+  );
+
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+  transition: all 0.4s ease;
+}
+
+.theme-toggle img:hover {
+  transform: rotate(180deg) scale(1.15);
+  box-shadow: 0 0 20px rgba(252, 223, 111, 0.9);
+}
+/* DELETE BUTTON */
+button {
+  background: var(--orange-main);
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #e65100;
+}
+/* ================= MOBILE RESPONSIVE ================= */
+@media (max-width: 768px) {
+
+  /* MAIN LAYOUT */
+  .container {
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* THEME TOGGLE */
+  .theme-toggle {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+  }
+
+  .theme-toggle img {
+    height: 40px;
+    padding: 6px;
+  }
+
+  /* LOGO PANEL */
+  .image {
+    width: 100%;
+    height: auto;
+    padding: 30px 0 20px;
+    margin: 0;
+  }
+
+  .image img {
+    width: 180px;
+    height: 180px;
+    box-shadow:
+      0 0 45px rgba(255, 193, 7, 0.8),
+      0 0 25px rgba(255, 111, 0, 0.7);
+  }
+
+  /* CONTENT CARD */
+  .content {
+    width: 90%;
+    margin: 0 auto 30px;
+    padding: 20px;
+    border-radius: 0px;
+  }
+
+  /* HEADINGS */
+  .content h1 {
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .content h2 {
+    font-size: 18px;
+    text-align: center;
+  }
+
+  .content h3 {
+    font-size: 14px;
+    text-align: center;
+  }
+
+  /* TABLE → CARD VIEW */
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+    width: 97%;
+  }
+
+  thead {
+    display: none; /* hide table header */
+  }
+
+  tbody tr {
+    margin-bottom: 14px;
+    padding: 12px;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  }
+
+  body.dark tbody tr {
+    background: #18204a;
+  }
+
+  tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+
+  tbody td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: var(--orange-main);
+    font-size: 12px;
+  }
+
+  /* DELETE BUTTON */
+  button {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}
+
+/* ================= SMALL PHONES ================= */
+@media (max-width: 420px) {
+
+  .image img {
+    width: 150px;
+    height: 150px;
+  }
+
+  .content h1 {
+    font-size: 20px;
+  }
+
+  .content h2 {
+    font-size: 16px;
+  }
+}
+
+
+
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <div class="theme-toggle">
+      <img src="icons8-night-94.png" id="themeIcon" alt="Toggle theme" height="50px">
+    </div>
+    <div class="image">
+        <img src="logo.png" alt="">
+    </div >
+
+    <div class="content">
+        <h1>profile</h1>
+        <h2> <span id="username">Loading...</span></h2>
+        <h3>Email: <span id="userEmail"></span> </h3>
+        <h3>Items </h3>
+        <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Quantity</th>
+        <th>Purchase</th>
+        <th>Expiry</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="foodTableBody"></tbody>
+  </table>
+  <script>
+    document.addEventListener("DOMContentLoaded", loadFoods);
+
+async function loadFoods() {
+  const userId = localStorage.getItem("userId");   // 👈 HERE
+
+  if (!userId) {
+    alert("User not logged in");
+    return;
+  }
+
+  const res = await fetch(
+    `http://localhost:5000/api/foods?userId=${userId}` // 👈 HERE
+  );
+
+  const foods = await res.json();
+
+  const tbody = document.getElementById("foodTableBody");
+  tbody.innerHTML = "";
+
+  if (foods.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6">No food items found</td></tr>`;
+    return;
+  }
+
+  foods.forEach(food => {
+  tbody.innerHTML += `
+    <tr>
+      <td data-label="Name">${food.name}</td>
+      <td data-label="Quantity">${food.quantity}</td>
+      <td data-label="Purchase">
+        ${new Date(food.purchaseDate).toLocaleDateString()}
+      </td>
+      <td data-label="Expiry">
+        ${new Date(food.expiryDate).toLocaleDateString()}
+      </td>
+      <td data-label="Status">
+        ${getStatus(food.expiryDate)}
+      </td>
+      <td data-label="Action">
+        <button onclick="deleteFood('${food._id}')">❌</button>
+      </td>
+    </tr>
+  `;
+});
+
+}
+
+async function deleteFood(id) {
+  await fetch(`http://localhost:5000/api/foods/${id}`, {
+    method: "DELETE"
+  });
+  loadFoods();
+}
+
+function getStatus(expiry) {
+  const days = (new Date(expiry) - new Date()) / (1000*60*60*24);
+  if (days < 0) return "Expired ❌";
+  if (days <= 5) return "Expiring Soon ⚠️";
+  return "Good ✅";
+}
+
+let menuOpen = false;   // ✅ ADD THIS
+
+function toggleMenu() {
+  const menu = document.getElementById("sideMenu");
+
+  if (menuOpen) {
+    menu.style.right = "-250px";
+  } else {
+    menu.style.right = "20px";
+  }
+
+  menuOpen = !menuOpen;
+}
+
+function closeMenu() {
+  document.getElementById("sideMenu").style.right = "-250px";
+  menuOpen = false;
+}
+
+
+  </script>
+  <script src="script.js"></script>
+    </div>
+</body>
+</html>

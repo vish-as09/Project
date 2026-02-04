@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barcode Scan</title>
+
+  <!-- Barcode Scanner -->
+  <script src="https://unpkg.com/html5-qrcode"></script>
+
+  <!-- OCR -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* MAIN CARD */
+  .scan-container {
+    background: #ffffff;
+    color: #222;
+    width: 95%;
+    max-width: 520px;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    text-align: center;
+  }
+
+  .scan-container h2 {
+    margin-bottom: 15px;
+    color: #1f7a4d;
+  }
+
+  /* BUTTONS */
+  button {
+    width: 100%;
+    max-width: 420px;
+    padding: 12px;
+    margin: 8px auto;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+  }
+
+  button:nth-of-type(1) {
+    background: #1f7a4d;
+    color: #fff;
+  }
+
+  button:nth-of-type(2) {
+    background: #d9534f;
+    color: #fff;
+  }
+
+  /* CAMERA BOX */
+  #reader {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    margin: 18px auto;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 3px solid #1f7a4d;
+    background: #000;
+    position: relative;
+  }
+
+  /* Scan overlay effect */
+  #reader::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 2px dashed rgba(255,255,255,0.7);
+    border-radius: 10px;
+    pointer-events: none;
+  }
+
+  /* STATUS TEXT */
+  #scanStatus {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #555;
+  }
+
+  /* STEP 2 FORM */
+  #step2 {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px dashed #ccc;
+  }
+
+  input[type="text"],
+  input[type="file"] {
+    width: 100%;
+    max-width: 420px;
+    padding: 10px;
+    margin: 6px auto 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+  }
+
+  p {
+    margin: 6px 0;
+    font-size: 14px;
+  }
+
+  span {
+    font-weight: 600;
+  }
+
+  /* SAVE BUTTON */
+  #step2 button {
+    background: #ff8c00;
+    color: #fff;
+  }
+
+  /* MOBILE RESPONSIVE */
+  @media (max-width: 480px) {
+    .scan-container {
+      padding: 18px;
+    }
+    button {
+      font-size: 14px;
+    }
+  }
+</style>
+
+</head>
+
+<body>
+  <div class="page">
+    <div class="scan-container">
+
+      <h2>📦 Scan Product</h2>
+
+      <div class="btn-group">
+        <button onclick="startScan()">📷 Start Barcode Scan</button>
+        <button onclick="stopScan()">⛔ Stop Scan</button>
+      </div>
+
+      <div id="reader"></div>
+
+      <p id="scanStatus">Click "Start Scan" and point camera at barcode</p>
+
+      <div id="step2" style="display:none;">
+        <p><b>Barcode</b></p>
+        <input type="text" id="barcode" readonly>
+
+        <p><b>Item Name</b></p>
+        <input type="text" id="name">
+
+        <hr>
+
+        <p><b>📸 Upload MFG / EXP Image</b></p>
+        <input type="file" id="imageInput" accept="image/*">
+
+        <p>MFG: <span id="mfg">Not found</span></p>
+        <p>EXP: <span id="exp">Not found</span></p>
+
+        <button onclick="saveBarcodeFood()">💾 Save Food</button>
+      </div>
+
+    </div>
+  </div>
+  <!-- JS -->
+  <script>
+let html5QrCode;
+
+/* ===== START BARCODE SCAN ===== */
+async function startScan() {
+  html5QrCode = new Html5Qrcode("reader");
+
+  const cameras = await Html5Qrcode.getCameras();
+  if (!cameras || cameras.length === 0) {
+    alert("No camera found");
+    return;
+  }
+
+  const cameraId = cameras[0].id; // desktop webcam
+
+  html5QrCode.start(
+    cameraId,
+    {
+      fps: 10,
+      qrbox: { width: 300, height: 150 }, // 👈 BARCODE SHAPE
+      experimentalFeatures: {
+        useBarCodeDetectorIfSupported: true
+      },
+      formatsToSupport: [
+        Html5QrcodeSupportedFormats.EAN_13,
+        Html5QrcodeSupportedFormats.EAN_8,
+        Html5QrcodeSupportedFormats.CODE_128,
+        Html5QrcodeSupportedFormats.CODE_39,
+        Html5QrcodeSupportedFormats.UPC_A,
+        Html5QrcodeSupportedFormats.UPC_E
+      ]
+    },
+    async (decodedText) => {
+      console.log("BARCODE:", decodedText);
+
+      await html5QrCode.stop();
+
+      document.getElementById("mfg").value = dates[0] || "";
+document.getElementById("exp").value = dates[1] || "";
+
+    },
+    (error) => {
+      // silently ignore decode errors
+    }
+  );
+}
+
+/* ===== STOP SCAN ===== */
+async function stopScan() {
+  if (html5QrCode && html5QrCode.isScanning) {
+    await html5QrCode.stop();
+    alert("Scan stopped. No barcode detected.");
+  }
+}
+
+
+/* ===== OCR DATE SCAN ===== */
+document.getElementById("imageInput").addEventListener("change", async function () {
+  const file = this.files[0];
+  if (!file) return;
+
+  const result = await Tesseract.recognize(file, "eng");
+  const text = result.data.text;
+
+  const dateRegex = /(\d{2}[\/\-]\d{2}[\/\-]\d{4})/g;
+  const dates = text.match(dateRegex);
+
+  if (dates) {
+    document.getElementById("mfg").innerText = dates[0] || "Not found";
+    document.getElementById("exp").innerText = dates[1] || "Not found";
+  }
+});
+
+/* ===== SAVE FOOD ===== */
+async function saveBarcodeFood() {
+  const userId = localStorage.getItem("userId");
+  if (!userId) {
+    alert("Please login first");
+    return;
+  }
+
+  const name = document.getElementById("name").value.trim();
+  const exp = document.getElementById("exp").value || document.getElementById("exp").innerText;
+  const mfg = document.getElementById("mfg").value || document.getElementById("mfg").innerText;
+  const barcode = document.getElementById("barcode").value;
+
+  if (!name || !exp) {
+    alert("Item name and expiry date are required");
+    return;
+  }
+
+  // ✅ THIS IS WHERE YOUR DATA OBJECT GOES
+  const data = {
+    barcode,
+    name,
+    mfgDate: mfg || null,
+    expiryDate: exp,
+    quantity: 1,
+    purchaseDate: new Date().toISOString(),
+    userId
+  };
+
+  const res = await fetch("http://localhost:5000/api/foods", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+
+  if (!res.ok) {
+    alert("Failed to save food");
+    return;
+  }
+
+  window.location.href = "list.html";
+}
+
+
+  </script>
+
+</body>
+</html>

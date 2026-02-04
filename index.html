@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+    <div class="container">
+        <div class="image-container">
+            <img src="logo.png" alt="">
+        </div>
+        <div class="box">
+        <div class="signin">
+            <h2>Log in</h2><hr>
+            <h3>Email</h3>
+            <div class="input-group">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" id="email" placeholder="Email">
+            </div>
+            <h3>Password</h3>
+            <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="password" placeholder="Password">
+            </div>
+
+            <div class="para">
+                <input type="checkbox">
+                <h3>Remember me</h3>
+                <h2><a href="#">Forgot Password?</a></h2>
+            </div>
+            <button type="submit" onclick="login()"> Log in.</button><hr> 
+        </div>
+        <script>
+async function login() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  const res = await fetch("http://localhost:5000/api/users/check", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password })
+  });
+
+  if (!res.ok) {
+    alert("Invalid login");
+    return;
+  }
+
+  const user = await res.json();
+
+  // 🔥 THIS IS CRITICAL
+  localStorage.setItem("userId", user._id);
+
+  window.location.href = "list.html";
+}
+
+</script>
+
+        <p><a href="register.html">Don't have an account? <b>Register Here</b></a></p>
+        </div>
+    </div>
+</body>
+</html>

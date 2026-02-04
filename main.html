@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Food Waste Reduction Platform</title>
+  <link rel="stylesheet" href="style2.css" />
+
+</head>
+
+<body>
+    <div class="bar">
+    <div class="logo">
+        <img src="logo.png" alt="logo">
+    </div>
+    <div class="theme-toggle">
+      <img src="icons8-night-94.png" id="themeIcon" alt="Toggle theme">
+    </div></div>
+  <h1>Food Waste Reduction Platform</h1>
+
+  <form id="foodForm">
+    <input type="text" id="name" placeholder="Food name" required />
+    <input type="text" id="quantity" placeholder="Quantity" required />
+    <label>Purchase date</label>
+    <input type="date" id="purchaseDate" required />
+    <label>Expiry date</label>
+    <input type="date" id="expiryDate" required />
+    <button type="button" onclick="saveManualItem()">Add Food</button>
+  </form>
+  <script>
+async function saveManualItem() {
+  const userId = localStorage.getItem("userId");
+
+  if (!userId) {
+    alert("Login expired. Please login again.");
+    window.location.href = "index.html";
+    return;
+  }
+
+  const data = {
+    name: document.getElementById("name").value,
+    quantity: Number(document.getElementById("quantity").value),
+    purchaseDate: document.getElementById("purchaseDate").value,
+    expiryDate: document.getElementById("expiryDate").value,
+    userId
+  };
+
+  const res = await fetch("http://localhost:5000/api/foods", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+
+  if (!res.ok) {
+    const err = await res.text();
+    alert("Save failed: " + err);
+    return;
+  }
+
+  window.location.href = "list.html";
+}
+</script>
+
+
+  <script src="script.js"></script>
+</body>
+</html>

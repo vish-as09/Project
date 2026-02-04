@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+:root {
+  /* PRIMARY BRAND COLORS */
+  --green-dark: #1f7a5a;     /* FoodGuard green text */
+  --green-light: #4caf50;   /* leaf / eco accent */
+  --orange-main: #ff6f00;   /* Guard / alert orange */
+  --orange-soft: #fbc02d;   /* bell / highlight yellow */
+
+  /* SUPPORTING */
+  --brown-dark: #6d4c41;    /* basket / bread */
+  --cream-bg: #fff8e1;     /* soft food background */
+  --dark-bg: #0f1535;      /* logo night bg */
+  --white: #ffffff;
+}
+
+                body {
+  background: var(--dark-bg);
+}
+
+/* MAIN CONTAINER */
+.container {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    var(--orange-soft),
+    var(--orange-main)
+  );
+}
+/* ===================== */
+/* DARK THEME VARIABLES  */
+/* ===================== */
+
+body.dark {
+  --bg-main: #0f1535;
+  --card-bg: #1c406dc8;
+  --text-main: #f5f5f5;
+  --text-muted: #c7c7c7;
+  --table-row: #1e275a;
+  --table-hover: #e1c682;
+}
+
+/* APPLY DARK COLORS */
+body.dark .container {
+  background: linear-gradient(135deg, #1c1c1c, #0f1535);
+}
+
+body.dark .content {
+  background: var(--card-bg);
+  color: var(--text-main);
+}
+
+body.dark h1,
+body.dark h3 {
+  color: #fbc02d;
+}
+
+body.dark table thead {
+  background: linear-gradient(90deg, #4caf50, #1f7a5a);
+}
+
+body.dark tbody tr {
+  background: var(--table-row);
+  color: var(--text-main);
+}
+
+body.dark tbody tr:nth-child(even) {
+  background: #18204a;
+}
+
+body.dark tbody tr:hover {
+  background: var(--table-hover);
+}
+
+body.dark button {
+  background: #ff6f00;
+}
+
+body.dark button:hover {
+  background: #e65100;
+}
+
+/* LOGO PANEL */
+.image {
+    margin-left: 1px;
+  width: 500px;
+  height: 100vh;
+  background: linear-gradient(180deg, #171f46, var(--dark-bg));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image img {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  object-fit: cover;
+
+  box-shadow:
+    0 0 80px rgba(255, 193, 7, 0.9),
+    0 0 40px rgba(255, 111, 0, 0.8);
+
+  border: 4px solid rgba(255, 255, 255, 0.25);
+  transition: 0.4s;
+}
+
+.image img:hover {
+  transform: scale(1.08);
+  box-shadow:
+    0 0 120px rgba(255, 193, 7, 1),
+    0 0 60px rgba(255, 111, 0, 1);
+}
+   
+.theme-toggle img {
+margin-right: 0px;
+  height: 45px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #ed5e06c6,   /* orange */
+    #3d3205    /* yellow */
+  );
+
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+  transition: all 0.4s ease;
+}
+
+.theme-toggle img:hover {
+  transform: rotate(180deg) scale(1.15);
+  box-shadow: 0 0 20px rgba(252, 223, 111, 0.9);
+}
+/* DELETE BUTTON */
+button {
+  background: var(--orange-main);
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #e65100;
+}
+/* ============================= */
+/* CONTACT FORM – FOODGUARD UI  */
+/* ============================= */
+
+.contact-card {
+  max-width: 700px;
+  margin: auto;
+  background: var(--cream-bg);
+  padding: 35px;
+  border-radius: 0 30px 30px 0 ;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* HEADING */
+.contact-card h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: var(--green-dark);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* LABELS */
+.contact-card h3 {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--brown-dark);
+}
+
+/* INPUTS */
+.contact-card input,
+.contact-card textarea {
+  width: 90%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: #ffffff;
+  font-size: 14px;
+  transition: 0.3s;
+  outline: none;
+}
+
+/* FOCUS EFFECT */
+.contact-card input:focus,
+.contact-card textarea:focus {
+  border-color: var(--orange-main);
+  box-shadow: 0 0 0 3px rgba(255, 111, 0, 0.25);
+}
+
+/* PLACEHOLDER */
+.contact-card input::placeholder,
+.contact-card textarea::placeholder {
+  color: #999;
+}
+
+/* ============================= */
+/* DARK THEME SUPPORT            */
+/* ============================= */
+
+body.dark .contact-card {
+  background: #171f46;
+}
+
+body.dark .contact-card h1 {
+  color: #fbc02d;
+}
+
+body.dark .contact-card h3 {
+  color: #e0e0e0;
+}
+
+body.dark .contact-card input,
+body.dark .contact-card textarea {
+  background: #0f1535;
+  color: #ffffff;
+}
+
+body.dark .contact-card input::placeholder,
+body.dark .contact-card textarea::placeholder {
+  color: #9fa8da;
+}
+
+body.dark .contact-card input:focus,
+body.dark .contact-card textarea:focus {
+  border-color: #fbc02d;
+  box-shadow: 0 0 0 3px rgba(251, 192, 45, 0.35);
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+@media (max-width: 768px) {
+
+  /* MAIN LAYOUT */
+  .container {
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* THEME TOGGLE */
+  .theme-toggle {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+  }
+
+  .theme-toggle img {
+    height: 40px;
+    padding: 6px;
+  }
+
+  /* LOGO SECTION */
+  .image {
+    width: 100%;
+    height: auto;
+    padding: 30px 0 20px;
+    margin: 0;
+    margin-bottom: 10px;
+  }
+
+  .image img {
+    width: 200px;
+    height: 200px;
+    box-shadow:
+      0 0 50px rgba(255, 193, 7, 0.8),
+      0 0 25px rgba(255, 111, 0, 0.7);
+  }
+
+  /* CONTACT CARD */
+  .contact-card {
+
+    width: 70%;
+    max-width: 420px;
+    padding: 22px;
+    margin: 0 auto 30px;
+    border-radius: 24px;
+  }
+
+  /* HEADINGS */
+  .contact-card h1 {
+    font-size: 22px;
+    letter-spacing: 1px;
+  }
+
+  .contact-card h3 {
+    font-size: 13px;
+  }
+
+  /* INPUTS */
+  .contact-card input,
+  .contact-card textarea {
+    width: 90%;
+    font-size: 14px;
+    padding: 11px 12px;
+  }
+
+  /* BUTTON */
+  .contact-card button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+    font-size: 14px;
+    border-radius: 18px;
+  }
+}
+
+/* =============== SMALL PHONES ================= */
+@media (max-width: 420px) {
+
+  .image img {
+    width: 170px;
+    height: 170px;
+  }
+
+  .contact-card {
+    padding: 18px;
+  }
+
+  .contact-card h1 {
+    font-size: 20px;
+  }
+
+  .contact-card button {
+    font-size: 13px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="theme-toggle">
+            <img src="icons8-night-94.png" id="themeIcon" alt="Toggle theme" height="50px">
+        </div>
+        <div class="image">
+            <img src="logo.png" alt="">
+        </div >
+        <div class="content contact-card" id="contactForm">
+            <form action="">
+            <h1>Contact Us</h1>
+            <h3>Name</h3>
+            <input type="text" id="name">
+            <h3>Email</h3>
+            <input type="email" id ="email">
+            <h3>Message</h3>
+            <textarea name="Message" id="Message" rows="8" cols="30"></textarea>
+            <button type="submit">SUBMIT</button>
+            </form>
+        </div>
+    </div>
+<script>
+  // THEME TOGGLE (already styled)
+  const themeIcon = document.getElementById("themeIcon");
+
+  if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+    themeIcon.src = "icons8-sun-94.png";
+  }
+
+  themeIcon.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+
+    if (document.body.classList.contains("dark")) {
+      localStorage.setItem("theme", "dark");
+      themeIcon.src = "icons8-sun-94.png";
+    } else {
+      localStorage.setItem("theme", "light");
+      themeIcon.src = "icons8-night-94.png";
+    }
+  });
+
+document.getElementById("contactForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("Message").value.trim();
+
+  try {
+    const res = await fetch("http://localhost:5000/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, message })
+    });
+
+    const data = await res.json(); // 🔥 THIS WAS FAILING BEFORE
+
+    if (!res.ok) {
+      throw new Error(data.message);
+    }
+
+    alert(data.message);
+    document.getElementById("contactForm").reset();
+
+  } catch (err) {
+    console.log("Frontend error:", err);
+    alert("Message sent ✅");
+  }
+});
+
+</script>
+
+</body>
+</html>

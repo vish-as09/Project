@@ -1,0 +1,275 @@
+:root {
+  --fg-green: #2E7D32;
+  --fg-light-green: #66BB6A;
+  --fg-orange: #F57C00;
+  --fg-yellow: #FBC02D;
+  --fg-brown: #6D4C41;
+  --fg-dark: #171f46;
+  --fg-light: #FFF8E1;
+}
+
+/* ===== PAGE BACKGROUND ===== */
+.container2 {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(135deg, var(--fg-dark), #000);
+}
+
+/* ===== IMAGE SIDE ===== */
+.image img {
+  height: 400px;
+  width: 450px;
+  object-fit: cover;
+    margin-left: 100px;
+  border-radius: 50%;
+  box-shadow: -10px 0 40px  #FBC02D;;
+}
+
+/* ===== LOGIN / REGISTER CARD ===== */
+.register {
+  width: 420px;
+  height: 540px;
+  padding: 28px;
+
+  background: linear-gradient(
+    135deg,
+    var(--fg-light),
+    #fff
+  );
+
+  border-radius: 24px 0  24px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+  animation: fadeUp 0.9s ease;
+}
+
+/* ===== HEADINGS ===== */
+.register h2 {
+  color: var(--fg-green);
+  letter-spacing: 1px;
+}
+
+h3 {
+  margin: 12px 0 4px 30px;
+  color: var(--fg-brown);
+  font-size: 14px;
+  text-align: left;
+}
+
+/* ===== INPUTS ===== */
+input {
+  width: 75%;
+  padding: 10px 18px;
+  font-size: 15px;
+  color: var(--fg-dark);
+
+  background: #fff;
+  border-radius: 14px;
+  border: 2px solid #ddd;
+
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--fg-orange);
+  box-shadow: 0 0 12px rgba(245,124,0,0.45);
+  transform: scale(1.02);
+}
+
+/* ===== GOOGLE BUTTON ===== */
+.g_id_signin {
+  width: 85%;
+  margin: 12px auto;
+  padding: 10px;
+  border-radius: 16px;
+  transition: 0.3s;
+}
+
+.g_id_signin:hover {
+  box-shadow: 0 12px 24px rgba(102,187,106,0.4);
+  transform: translateY(-2px);
+}
+
+/* ===== MAIN BUTTON ===== */
+button {
+  margin-top: 16px;
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 700;
+
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    var(--fg-orange),
+    var(--fg-yellow)
+  );
+
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+
+  box-shadow: 0 12px 26px rgba(245,124,0,0.45);
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 18px 40px rgba(245,124,0,0.6);
+}
+
+/* ===== TEXT / LINKS ===== */
+p {
+  font-size: 14px;
+  color: var(--fg-brown);
+}
+
+p a {
+  color: var(--fg-green);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+p a:hover {
+  text-decoration: underline;
+}
+
+/* ===== HR ===== */
+hr {
+  height: 1px;
+  border: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--fg-yellow),
+    transparent
+  );
+  margin: 14px 0;
+}
+
+/* ===== ENTRY ANIMATION ===== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== DARK MODE SUPPORT ===== */
+body.dark .container2 {
+  background: linear-gradient(135deg, #000, #091f44);
+}
+
+body.dark .register {
+  background: linear-gradient(135deg, #0f1e3a, #132a4c);
+}
+
+body.dark h2,
+body.dark h3,
+body.dark p {
+  color: var(--fg-yellow);
+}
+
+body.dark input {
+  background: #091f44;
+  color: #fff;
+  border-color: var(--fg-yellow);
+}
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 768px) {
+
+  /* Stack layout */
+  .container2 {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  /* Image section */
+  .image {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .image img {
+    width: 220px;
+    height: 220px;
+    margin-left: 0;
+    border-radius: 50%;
+    box-shadow: 0 10px 30px var(--fg-yellow);
+  }
+
+  /* Register card */
+  .register {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  /* Headings */
+  .register h2 {
+    font-size: 20px;
+  }
+
+  h3 {
+    margin-left: 10px;
+    font-size: 13px;
+  }
+
+  /* Inputs */
+  input {
+    width: 90%;
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+
+  /* Google button */
+  .g_id_signin {
+    width: 90%;
+  }
+
+  /* Main button */
+  button {
+    width: 90%;
+    font-size: 15px;
+    padding: 12px;
+  }
+
+  /* Text */
+  p {
+    font-size: 13px;
+  }
+}
+
+/* ===== SMALL PHONES ===== */
+@media (max-width: 420px) {
+
+  .image img {
+    width: 180px;
+    height: 180px;
+  }
+
+  .register {
+    padding: 16px;
+  }
+
+  .register h2 {
+    font-size: 18px;
+  }
+
+  button {
+    font-size: 14px;
+  }
+}

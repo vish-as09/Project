@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Stylish Buttons</title>
+
+    <style>
+        /* === General Body === */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #FDFDFD;
+            color: #7C4C30;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            background-color: #091f44;
+        }
+
+        /* === Top Bar === */
+        .bar {
+            margin-top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            padding: 5px 4px;
+            background-color: #091f44;
+            box-shadow: 0 4px 12px rgba(232, 220, 220, 0.15);
+        }
+
+        .logo img {
+            height: 200px;
+        }
+
+        .theme-toggle img {
+            height: 80px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .theme-toggle img:hover {
+            transform: rotate(20deg);
+        }
+
+        /* === Buttons Container === */
+        /* === Buttons Container === */
+.nav {
+    margin-top: 0;
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    padding: 40px;
+}
+
+/* === Circle Buttons using Logo Colors === */
+button {
+    top: 50%;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #FEFEFE;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* === Button Colors (Logo Based) === */
+.btn-manual {
+    background: linear-gradient(135deg, #ED5D06, #FCDF6F);
+}
+
+.btn-barcode {
+    background: linear-gradient(135deg, #7C4C30, #ED5D06);
+}
+
+/* Hover Effect */
+button:hover {
+    transform: scale(1.15);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+}
+
+/* Glow Overlay */
+button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.25);
+    opacity: 0;
+    transition: 0.4s;
+}
+
+button:hover::after {
+    opacity: 1;
+}
+
+/* Floating Animation */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+
+        /* === Floating Animation === */
+        @keyframes float {
+            0%   { transform: translateY(0); }
+            50%  { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+
+       
+    </style>
+</head>
+
+<body>
+
+    <div class="bar">
+        <div class="logo">
+            <img src="logo.png" alt="Logo">
+        </div>
+        
+    </div>
+
+    <div class="nav">
+        <button class="btn-manual" onclick="goManual()">Add<br>Manually</button>
+        <button class="btn-barcode" onclick="goBarcode()">Add<br>via Barcode</button>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeIcon = document.getElementById('themeIcon');
+        themeIcon.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+        });
+
+        // Page Navigation
+        function goManual() {
+            window.location.href = "main.html";
+        }
+
+        function goBarcode() {
+            window.location.href = "barcode.html";
+        }
+    </script>
+
+
+</body>
+</html>
